@@ -1,0 +1,386 @@
+[
+  {
+    "id": "c-001",
+    "title": "Master Service Agreement - TechCorp",
+    "counterparty": "TechCorp Inc.",
+    "type": "MSA",
+    "department": "IT",
+    "status": "Active",
+    "uploadDate": "2026-05-10T10:00:00Z",
+    "effectiveDate": "2026-06-01T00:00:00Z",
+    "expirationDate": "2028-05-31T23:59:59Z",
+    "governingLaw": "California",
+    "renewalType": "Auto-renewal",
+    "riskScore": 65,
+    "owner": "Alice Smith",
+    "tags": ["software", "critical", "auto-renew"],
+    "clauses": [
+      {
+        "id": "cl-001",
+        "clauseType": "Termination",
+        "text": "Either party may terminate this Agreement upon ninety (90) days prior written notice. In the event of termination for convenience by the Customer, a termination fee of 50% of the remaining contract value shall apply.",
+        "riskLevel": "High",
+        "confidence": 0.95,
+        "deviationSummary": "Includes a non-standard 50% termination fee."
+      },
+      {
+        "id": "cl-002",
+        "clauseType": "Liability Cap",
+        "text": "In no event shall either party's aggregate liability exceed the total amounts paid under this Agreement in the twelve (12) months preceding the claim.",
+        "riskLevel": "Low",
+        "confidence": 0.98,
+        "deviationSummary": "Matches standard 12-month cap."
+      }
+    ],
+    "obligations": [
+      {
+        "id": "ob-001",
+        "title": "Annual Security Review",
+        "description": "Provide TechCorp with the annual SOC 2 Type II report.",
+        "dueDate": "2026-12-01T00:00:00Z",
+        "owner": "InfoSec Team",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "c-002",
+    "title": "Non-Disclosure Agreement - BetaLLC",
+    "counterparty": "Beta LLC",
+    "type": "NDA",
+    "department": "Legal",
+    "status": "Under Review",
+    "uploadDate": "2026-06-15T09:30:00Z",
+    "effectiveDate": "2026-06-20T00:00:00Z",
+    "expirationDate": "2028-06-20T00:00:00Z",
+    "governingLaw": "New York",
+    "renewalType": "None",
+    "riskScore": 20,
+    "owner": "Bob Jones",
+    "tags": ["confidentiality", "standard"],
+    "clauses": [
+      {
+        "id": "cl-003",
+        "clauseType": "Confidentiality",
+        "text": "Receiving Party shall hold and maintain the Confidential Information in strictest confidence for the sole and exclusive benefit of the Disclosing Party.",
+        "riskLevel": "Low",
+        "confidence": 0.99,
+        "deviationSummary": "Standard mutual NDA terms."
+      }
+    ],
+    "obligations": []
+  },
+  {
+    "id": "c-003",
+    "title": "Vendor Agreement - OfficeSupplies Co",
+    "counterparty": "OfficeSupplies Co",
+    "type": "Vendor Agreement",
+    "department": "Procurement",
+    "status": "Active",
+    "uploadDate": "2025-01-10T14:00:00Z",
+    "effectiveDate": "2025-02-01T00:00:00Z",
+    "expirationDate": "2026-01-31T23:59:59Z",
+    "governingLaw": "Texas",
+    "renewalType": "Manual",
+    "riskScore": 10,
+    "owner": "Charlie Davis",
+    "tags": ["supplies", "low-risk"],
+    "clauses": [
+      {
+        "id": "cl-004",
+        "clauseType": "Payment Terms",
+        "text": "Invoices shall be paid within Net 30 days of receipt.",
+        "riskLevel": "Low",
+        "confidence": 0.99,
+        "deviationSummary": "Standard Net 30 terms."
+      }
+    ],
+    "obligations": [
+      {
+        "id": "ob-002",
+        "title": "Contract Renewal Decision",
+        "description": "Decide whether to renew vendor contract for another year.",
+        "dueDate": "2025-12-15T00:00:00Z",
+        "owner": "Charlie Davis",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "id": "c-004",
+    "title": "Employment Agreement - J. Doe",
+    "counterparty": "John Doe",
+    "type": "Employment Agreement",
+    "department": "HR",
+    "status": "Active",
+    "uploadDate": "2024-08-01T08:00:00Z",
+    "effectiveDate": "2024-08-15T00:00:00Z",
+    "expirationDate": null,
+    "governingLaw": "California",
+    "renewalType": "N/A",
+    "riskScore": 5,
+    "owner": "HR Dept",
+    "tags": ["employee", "confidential"],
+    "clauses": [
+      {
+        "id": "cl-005",
+        "clauseType": "At-Will Employment",
+        "text": "Employment is at-will and may be terminated by either party at any time.",
+        "riskLevel": "Low",
+        "confidence": 0.98,
+        "deviationSummary": "Standard at-will clause."
+      }
+    ],
+    "obligations": []
+  },
+  {
+    "id": "c-005",
+    "title": "SaaS Subscription - CloudHost",
+    "counterparty": "CloudHost Inc",
+    "type": "SaaS Agreement",
+    "department": "Engineering",
+    "status": "Active",
+    "uploadDate": "2025-11-20T11:00:00Z",
+    "effectiveDate": "2026-01-01T00:00:00Z",
+    "expirationDate": "2027-12-31T23:59:59Z",
+    "governingLaw": "Delaware",
+    "renewalType": "Auto-renewal",
+    "riskScore": 80,
+    "owner": "Diana Prince",
+    "tags": ["cloud", "high-risk", "auto-renew"],
+    "clauses": [
+      {
+        "id": "cl-006",
+        "clauseType": "Data Privacy",
+        "text": "CloudHost may process data in regions outside the primary deployment zone for backup purposes without prior notice.",
+        "riskLevel": "Critical",
+        "confidence": 0.94,
+        "deviationSummary": "Violates internal policy requiring data residency in US-East."
+      },
+      {
+        "id": "cl-007",
+        "clauseType": "Auto-Renewal",
+        "text": "This agreement auto-renews for successive 1-year terms unless cancelled 60 days before expiration.",
+        "riskLevel": "Medium",
+        "confidence": 0.97,
+        "deviationSummary": "Requires 60 days notice instead of preferred 30 days."
+      }
+    ],
+    "obligations": [
+      {
+        "id": "ob-003",
+        "title": "Evaluate Auto-Renewal",
+        "description": "Assess if we want to cancel before the 60-day window hits.",
+        "dueDate": "2027-10-15T00:00:00Z",
+        "owner": "Engineering Head",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "c-006",
+    "title": "Data Processing Agreement - MarketingAnalytics",
+    "counterparty": "Marketing Analytics LLC",
+    "type": "DPA",
+    "department": "Marketing",
+    "status": "Active",
+    "uploadDate": "2026-02-15T10:00:00Z",
+    "effectiveDate": "2026-03-01T00:00:00Z",
+    "expirationDate": "2027-02-28T23:59:59Z",
+    "governingLaw": "EU GDPR",
+    "renewalType": "Manual",
+    "riskScore": 40,
+    "owner": "Marketing Team",
+    "tags": ["gdpr", "data", "privacy"],
+    "clauses": [
+      {
+        "id": "cl-008",
+        "clauseType": "Data Breach Notification",
+        "text": "Processor shall notify Controller of any personal data breach within 72 hours of becoming aware.",
+        "riskLevel": "Low",
+        "confidence": 0.99,
+        "deviationSummary": "Complies with GDPR standard."
+      }
+    ],
+    "obligations": []
+  },
+  {
+    "id": "c-007",
+    "title": "Partnership Agreement - GlobalCorp",
+    "counterparty": "GlobalCorp Ltd",
+    "type": "Partnership Agreement",
+    "department": "Business Dev",
+    "status": "Expired",
+    "uploadDate": "2022-01-10T14:00:00Z",
+    "effectiveDate": "2022-02-01T00:00:00Z",
+    "expirationDate": "2025-01-31T23:59:59Z",
+    "governingLaw": "UK Law",
+    "renewalType": "None",
+    "riskScore": 30,
+    "owner": "BD Team",
+    "tags": ["partnership", "international"],
+    "clauses": [],
+    "obligations": []
+  },
+  {
+    "id": "c-008",
+    "title": "Commercial Lease - HQ",
+    "counterparty": "RealEstate Holdings Inc.",
+    "type": "Lease Agreement",
+    "department": "Facilities",
+    "status": "Active",
+    "uploadDate": "2020-05-10T10:00:00Z",
+    "effectiveDate": "2020-06-01T00:00:00Z",
+    "expirationDate": "2030-05-31T23:59:59Z",
+    "governingLaw": "New York",
+    "renewalType": "Manual",
+    "riskScore": 50,
+    "owner": "Facilities Head",
+    "tags": ["real-estate", "long-term"],
+    "clauses": [
+      {
+        "id": "cl-009",
+        "clauseType": "Rent Escalation",
+        "text": "Base rent shall increase by 3% annually on the anniversary of the Effective Date.",
+        "riskLevel": "Medium",
+        "confidence": 0.95,
+        "deviationSummary": "Standard commercial escalation."
+      }
+    ],
+    "obligations": [
+      {
+        "id": "ob-004",
+        "title": "Insurance Certificate Renewal",
+        "description": "Provide Landlord with updated certificate of insurance annually.",
+        "dueDate": "2026-05-15T00:00:00Z",
+        "owner": "Finance",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "id": "c-009",
+    "title": "Statement of Work #4 - DevAgency",
+    "counterparty": "DevAgency Corp",
+    "type": "SOW",
+    "department": "Product",
+    "status": "Active",
+    "uploadDate": "2026-06-01T09:00:00Z",
+    "effectiveDate": "2026-06-15T00:00:00Z",
+    "expirationDate": "2026-12-15T23:59:59Z",
+    "governingLaw": "California",
+    "renewalType": "None",
+    "riskScore": 15,
+    "owner": "Product Manager",
+    "tags": ["sow", "development"],
+    "clauses": [
+      {
+        "id": "cl-010",
+        "clauseType": "IP Ownership",
+        "text": "All deliverables created under this SOW shall be considered 'work made for hire' and owned by Customer.",
+        "riskLevel": "Low",
+        "confidence": 0.99,
+        "deviationSummary": "Favorable IP terms."
+      }
+    ],
+    "obligations": []
+  },
+  {
+    "id": "c-010",
+    "title": "Procurement Contract - Hardware",
+    "counterparty": "ServerSuppliers Inc",
+    "type": "Procurement",
+    "department": "IT",
+    "status": "Pending Signature",
+    "uploadDate": "2026-06-21T11:00:00Z",
+    "effectiveDate": null,
+    "expirationDate": null,
+    "governingLaw": "Texas",
+    "renewalType": "None",
+    "riskScore": 70,
+    "owner": "IT Director",
+    "tags": ["hardware", "high-value"],
+    "clauses": [
+      {
+        "id": "cl-011",
+        "clauseType": "Force Majeure",
+        "text": "Supplier is not liable for delays caused by circumstances beyond its reasonable control, including supply chain disruptions.",
+        "riskLevel": "High",
+        "confidence": 0.91,
+        "deviationSummary": "Overly broad force majeure clause protecting the supplier."
+      }
+    ],
+    "obligations": []
+  },
+  {
+    "id": "c-011",
+    "title": "Marketing Agency Agreement",
+    "counterparty": "Creative Minds LLC",
+    "type": "MSA",
+    "department": "Marketing",
+    "status": "Active",
+    "uploadDate": "2025-08-10T10:00:00Z",
+    "effectiveDate": "2025-09-01T00:00:00Z",
+    "expirationDate": "2026-08-31T23:59:59Z",
+    "governingLaw": "New York",
+    "renewalType": "Auto-renewal",
+    "riskScore": 45,
+    "owner": "CMO",
+    "tags": ["marketing", "auto-renew"],
+    "clauses": [
+      {
+        "id": "cl-012",
+        "clauseType": "Termination",
+        "text": "Either party may terminate without cause with 30 days notice.",
+        "riskLevel": "Low",
+        "confidence": 0.96,
+        "deviationSummary": "Standard convenience termination."
+      }
+    ],
+    "obligations": [
+      {
+        "id": "ob-005",
+        "title": "Review Agency Performance",
+        "description": "Quarterly review of marketing metrics.",
+        "dueDate": "2026-07-01T00:00:00Z",
+        "owner": "CMO",
+        "status": "pending"
+      }
+    ]
+  },
+  {
+    "id": "c-012",
+    "title": "Software License Agreement - LegacyApp",
+    "counterparty": "OldTech Systems",
+    "type": "License Agreement",
+    "department": "IT",
+    "status": "Active",
+    "uploadDate": "2018-01-05T10:00:00Z",
+    "effectiveDate": "2018-01-01T00:00:00Z",
+    "expirationDate": "2028-12-31T23:59:59Z",
+    "governingLaw": "Delaware",
+    "renewalType": "Perpetual",
+    "riskScore": 90,
+    "owner": "IT Director",
+    "tags": ["legacy", "critical-risk"],
+    "clauses": [
+      {
+        "id": "cl-013",
+        "clauseType": "Audit Rights",
+        "text": "Licensor may audit Licensee's usage of the software at any time with 24 hours notice.",
+        "riskLevel": "Critical",
+        "confidence": 0.98,
+        "deviationSummary": "Highly intrusive audit rights. Should be 30 days notice."
+      },
+      {
+        "id": "cl-014",
+        "clauseType": "Indemnity",
+        "text": "Licensee shall indemnify Licensor against any claims arising from Licensee's use of the software.",
+        "riskLevel": "High",
+        "confidence": 0.92,
+        "deviationSummary": "Uncapped one-way indemnity."
+      }
+    ],
+    "obligations": []
+  }
+]

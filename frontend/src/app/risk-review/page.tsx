@@ -4,12 +4,58 @@ import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardContent } from "@/components/ui/Card";
-import { AlertTriangle, Check, X, ChevronRight } from "lucide-react";
+import { AlertTriangle, Check, X, ChevronRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 
 export default function RiskReviewPage() {
   const [contracts, setContracts] = useState<any[]>([]);
   const [selectedClause, setSelectedClause] = useState<any>(null);
+  const [noteText, setNoteText] = useState("");
+  const [noteSaved, setNoteSaved] = useState(false);
+  const [noteError, setNoteError] = useState("");
+  const [isSavingNote, setIsSavingNote] = useState(false);
+  // Per-clause note storage
+  const [savedNotes, setSavedNotes] = useState<Record<string, string>>({});
+
+  const handleSelectClause = (risk: any) => {
+    setSelectedClause(risk);
+    setNoteText(savedNotes[risk.id] || "");
+    setNoteSaved(false);
+    setNoteError("");
+  };
+
+  const handleSaveNote = async () => {
+    if (!selectedClause || !noteText.trim()) return;
+    setIsSavingNote(true);
+    setNoteError("");
+    try {
+      const res = await fetch("http://localhost:5000/api/notes/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          clauseId: selectedClause.id,
+          contractId: selectedClause.contractId,
+          contractTitle: selectedClause.contractTitle,
+          clauseType: selectedClause.clauseType,
+          note: noteText.trim(),
+          savedAt: new Date().toISOString(),
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSavedNotes((prev) => ({ ...prev, [selectedClause.id]: noteText.trim() }));
+        setNoteSaved(true);
+        setTimeout(() => setNoteSaved(false), 3000);
+      } else {
+        setNoteError("Failed to save note. Please try again.");
+      }
+    } catch (err) {
+      console.error(err);
+      setNoteError("Network error. Please try again.");
+    } finally {
+      setIsSavingNote(false);
+    }
+  };
 
   useEffect(() => {
     fetch("http://localhost:5000/api/contracts")
@@ -17,9 +63,10 @@ export default function RiskReviewPage() {
       .then(data => {
         setContracts(data);
         const risks = extractRisks(data);
-        if (risks.length > 0) setSelectedClause(risks[0]);
+        if (risks.length > 0) handleSelectClause(risks[0]);
       })
       .catch(err => console.error(err));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const extractRisks = (data: any[]) => {
@@ -51,7 +98,7 @@ export default function RiskReviewPage() {
           {risks.map((risk, idx) => (
             <div 
               key={idx} 
-              onClick={() => setSelectedClause(risk)}
+              onClick={() => handleSelectClause(risk)}
               className={`p-4 border-b border-[var(--color-border)] cursor-pointer hover:bg-[var(--color-background)] transition-colors ${selectedClause?.id === risk.id ? "bg-blue-50/50 dark:bg-blue-900/20 border-l-4 border-l-[var(--color-primary)]" : "border-l-4 border-l-transparent"}`}
             >
               <div className="flex justify-between items-start mb-1">
@@ -123,12 +170,32 @@ export default function RiskReviewPage() {
               <CardContent className="p-6">
                 <h4 className="font-semibold mb-4">Reviewer Comments</h4>
                 <textarea 
-                  className="w-full border border-[var(--color-border)] rounded-md p-3 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] bg-[var(--color-background)]"
+                  className="w-full border border-[var(--color-border)] rounded-md p-3 text-sm focus:outline-none focus:ring-1 focus:ring-[var(--color-primary)] bg-[var(--color-background)] resize-none"
                   rows={4}
                   placeholder="Add notes for the legal team..."
+                  value={noteText}
+                  onChange={e => { setNoteText(e.target.value); setNoteSaved(false); }}
                 />
-                <div className="mt-3 flex justify-end">
-                  <Button>Save Note</Button>
+                {noteError && (
+                  <p className="text-xs text-red-500 mt-1">{noteError}</p>
+                )}
+                <div className="mt-3 flex justify-between items-center">
+                  {noteSaved ? (
+                    <span className="flex items-center gap-1.5 text-sm text-green-600 font-medium">
+                      <CheckCircle2 className="w-4 h-4" />
+                      Note saved successfully!
+                    </span>
+                  ) : (
+                    <span className="text-xs text-[var(--color-text-muted)]">
+                      {noteText.trim() ? `${noteText.trim().length} characters` : "No note written"}
+                    </span>
+                  )}
+                  <Button
+                    onClick={handleSaveNote}
+                    disabled={isSavingNote || !noteText.trim()}
+                  >
+                    {isSavingNote ? "Saving..." : "Save Note"}
+                  </Button>
                 </div>
               </CardContent>
             </Card>

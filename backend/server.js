@@ -3,12 +3,27 @@ const cors = require('cors');
 const multer = require('multer');
 const fs = require('fs');
 const path = require('path');
+const mongoose = require('mongoose');
 const { Groq } = require('groq-sdk');
+const pdfParse = require('pdf-parse');
+const authRoutes = require('./src/routes/auth');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
+app.use(cors({ origin: 'http://localhost:3000', credentials: true }));
 app.use(express.json());
+
+// MongoDB Atlas connection
+if (process.env.MONGODB_URI) {
+  mongoose.connect(process.env.MONGODB_URI)
+    .then(() => console.log('✅ Connected to MongoDB Atlas'))
+    .catch(err => console.error('❌ MongoDB connection error:', err.message));
+}
+
+// Auth routes
+app.use('/api/auth', authRoutes);
+
+
 
 const upload = multer({ dest: 'uploads/' });
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
@@ -39,24 +54,120 @@ app.get('/api/contracts/:id', (req, res) => {
 });
 
 // 3. Mock File Upload
-app.post('/api/contracts/upload', upload.single('file'), (req, res) => {
-  // Simulate processing time
-  setTimeout(() => {
-    res.json({
-      success: true,
-      message: 'File uploaded and extracted successfully.',
-      mockExtractedData: {
-        id: "c-new-" + Date.now(),
-        title: req.file ? req.file.originalname : "Newly Uploaded Contract",
-        counterparty: "Unknown Entity",
-        riskScore: Math.floor(Math.random() * 100),
-        status: "Under Review"
+app.post('/api/contracts/upload', upload.single('file'), async (req, res) => {
+  const { title, counterparty, type, status, expirationDate } = req.body;
+  
+  let riskScore = 0;
+  
+  try {
+    if (req.file) {
+      const dataBuffer = fs.readFileSync(req.file.path);
+      const data = await pdfParse(dataBuffer);
+      const extractedText = data.text.substring(0, 15000); // Limit context size
+      
+      const prompt = `Review the following contract text and calculate an overall risk score from 0 to 100, where 0 is no risk and 100 is extremely high risk. Consider standard legal risks like liability caps, auto-renewals, non-standard termination, governing law issues, etc.
+Respond ONLY with the integer score, nothing else.
+
+Contract Text:
+"${extractedText}"`;
+
+      const response = await groq.chat.completions.create({
+        messages: [{ role: 'user', content: prompt }],
+        model: 'llama3-8b-8192',
+        temperature: 0.1,
+      });
+      
+      const scoreString = response.choices[0].message.content.trim();
+      const match = scoreString.match(/\d+/);
+      if (match) {
+        riskScore = parseInt(match[0], 10);
+        if (riskScore > 100) riskScore = 100;
       }
-    });
-  }, 2000);
+    }
+  } catch (err) {
+    console.error("AI Analysis Error:", err);
+    riskScore = 50; // Fallback score
+  }
+  
+  const newContract = {
+    id: "c-new-" + Date.now(),
+    title: title || (req.file ? req.file.originalname : "Newly Uploaded Contract"),
+    counterparty: counterparty || "Unknown Entity",
+    type: type || "Unknown",
+    department: "Uncategorized",
+    status: status || "Under Review",
+    uploadDate: new Date().toISOString(),
+    effectiveDate: null,
+    expirationDate: expirationDate ? new Date(expirationDate).toISOString() : null,
+    governingLaw: "Unknown",
+    renewalType: "Unknown",
+    riskScore: riskScore,
+    owner: "Current User",
+    tags: [],
+    clauses: [],
+    obligations: []
+  };
+
+  res.json({
+    success: true,
+    message: 'File uploaded and extracted successfully. Ready for review.',
+    mockExtractedData: newContract
+  });
 });
 
-// 4. AI Chat Endpoint
+// 3.5. Save Extracted Contract
+app.post('/api/contracts/save', (req, res) => {
+  const contract = req.body;
+  if (!contract.id) {
+    contract.id = "c-new-" + Date.now();
+  }
+  contracts.push(contract);
+  
+  try {
+    fs.writeFileSync(contractsPath, JSON.stringify(contracts, null, 2), 'utf8');
+    res.json({ success: true, message: 'Contract saved successfully.' });
+  } catch (err) {
+    console.error('Error saving contract to file:', err);
+    res.status(500).json({ error: 'Failed to save contract' });
+  }
+});
+
+
+
+// 4. Save Reviewer Note
+const notesPath = path.join(__dirname, 'src', 'data', 'notes.json');
+let notes = [];
+try {
+  if (fs.existsSync(notesPath)) {
+    notes = JSON.parse(fs.readFileSync(notesPath, 'utf8'));
+  }
+} catch (err) {
+  notes = [];
+}
+
+app.post('/api/notes/save', (req, res) => {
+  const noteData = { ...req.body, id: 'note-' + Date.now() };
+  // Replace existing note for the same clauseId, or add new
+  const existingIdx = notes.findIndex(n => n.clauseId === noteData.clauseId);
+  if (existingIdx >= 0) {
+    notes[existingIdx] = noteData;
+  } else {
+    notes.push(noteData);
+  }
+  try {
+    fs.writeFileSync(notesPath, JSON.stringify(notes, null, 2), 'utf8');
+    res.json({ success: true, message: 'Note saved successfully.' });
+  } catch (err) {
+    console.error('Error saving note:', err);
+    res.status(500).json({ error: 'Failed to save note' });
+  }
+});
+
+app.get('/api/notes', (req, res) => {
+  res.json(notes);
+});
+
+// 5. AI Chat Endpoint
 app.post('/api/ai/chat', async (req, res) => {
   const { question, contractId } = req.body;
   

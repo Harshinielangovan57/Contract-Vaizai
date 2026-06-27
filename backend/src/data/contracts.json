@@ -13,7 +13,11 @@
     "renewalType": "Auto-renewal",
     "riskScore": 65,
     "owner": "Alice Smith",
-    "tags": ["software", "critical", "auto-renew"],
+    "tags": [
+      "software",
+      "critical",
+      "auto-renew"
+    ],
     "clauses": [
       {
         "id": "cl-001",
@@ -57,7 +61,10 @@
     "renewalType": "None",
     "riskScore": 20,
     "owner": "Bob Jones",
-    "tags": ["confidentiality", "standard"],
+    "tags": [
+      "confidentiality",
+      "standard"
+    ],
     "clauses": [
       {
         "id": "cl-003",
@@ -84,7 +91,10 @@
     "renewalType": "Manual",
     "riskScore": 10,
     "owner": "Charlie Davis",
-    "tags": ["supplies", "low-risk"],
+    "tags": [
+      "supplies",
+      "low-risk"
+    ],
     "clauses": [
       {
         "id": "cl-004",
@@ -120,7 +130,10 @@
     "renewalType": "N/A",
     "riskScore": 5,
     "owner": "HR Dept",
-    "tags": ["employee", "confidential"],
+    "tags": [
+      "employee",
+      "confidential"
+    ],
     "clauses": [
       {
         "id": "cl-005",
@@ -147,7 +160,11 @@
     "renewalType": "Auto-renewal",
     "riskScore": 80,
     "owner": "Diana Prince",
-    "tags": ["cloud", "high-risk", "auto-renew"],
+    "tags": [
+      "cloud",
+      "high-risk",
+      "auto-renew"
+    ],
     "clauses": [
       {
         "id": "cl-006",
@@ -191,7 +208,11 @@
     "renewalType": "Manual",
     "riskScore": 40,
     "owner": "Marketing Team",
-    "tags": ["gdpr", "data", "privacy"],
+    "tags": [
+      "gdpr",
+      "data",
+      "privacy"
+    ],
     "clauses": [
       {
         "id": "cl-008",
@@ -218,7 +239,10 @@
     "renewalType": "None",
     "riskScore": 30,
     "owner": "BD Team",
-    "tags": ["partnership", "international"],
+    "tags": [
+      "partnership",
+      "international"
+    ],
     "clauses": [],
     "obligations": []
   },
@@ -236,7 +260,10 @@
     "renewalType": "Manual",
     "riskScore": 50,
     "owner": "Facilities Head",
-    "tags": ["real-estate", "long-term"],
+    "tags": [
+      "real-estate",
+      "long-term"
+    ],
     "clauses": [
       {
         "id": "cl-009",
@@ -272,7 +299,10 @@
     "renewalType": "None",
     "riskScore": 15,
     "owner": "Product Manager",
-    "tags": ["sow", "development"],
+    "tags": [
+      "sow",
+      "development"
+    ],
     "clauses": [
       {
         "id": "cl-010",
@@ -299,7 +329,10 @@
     "renewalType": "None",
     "riskScore": 70,
     "owner": "IT Director",
-    "tags": ["hardware", "high-value"],
+    "tags": [
+      "hardware",
+      "high-value"
+    ],
     "clauses": [
       {
         "id": "cl-011",
@@ -326,7 +359,10 @@
     "renewalType": "Auto-renewal",
     "riskScore": 45,
     "owner": "CMO",
-    "tags": ["marketing", "auto-renew"],
+    "tags": [
+      "marketing",
+      "auto-renew"
+    ],
     "clauses": [
       {
         "id": "cl-012",
@@ -362,7 +398,10 @@
     "renewalType": "Perpetual",
     "riskScore": 90,
     "owner": "IT Director",
-    "tags": ["legacy", "critical-risk"],
+    "tags": [
+      "legacy",
+      "critical-risk"
+    ],
     "clauses": [
       {
         "id": "cl-013",
@@ -381,6 +420,24 @@
         "deviationSummary": "Uncapped one-way indemnity."
       }
     ],
+    "obligations": []
+  },
+  {
+    "id": "c-new-1782278149063",
+    "title": "Alumni management",
+    "counterparty": "Unknown Entity",
+    "type": "Unknown",
+    "department": "Uncategorized",
+    "status": "Under Review",
+    "uploadDate": "2026-06-24T05:15:49.063Z",
+    "effectiveDate": null,
+    "expirationDate": null,
+    "governingLaw": "Unknown",
+    "renewalType": "Unknown",
+    "riskScore": 50,
+    "owner": "Current User",
+    "tags": [],
+    "clauses": [],
     "obligations": []
   }
 ]
